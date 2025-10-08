@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Perfil Empreendedor</title>
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    overflow-x: hidden;
+}
+.quiz-container {
+    background: #fff;
+    width: 100%;
+    max-width: 700px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+}
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #eee;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+.progress-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: #6a11cb;
+    transition: width 0.3s ease-in-out;
+}
+.options button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    background: #2575fc;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.options button:hover {
+    background: #1a5ccc;
+}
+.next-btn {
+    display: none;
+    margin-top: 20px;
+    padding: 14px;
+    width: 100%;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #6a11cb;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.next-btn:hover {
+    background: #4a0ea0;
+}
+.result {
+    display: none;
+    animation: fadeIn 0.7s ease-in-out;
+}
+.payment-btn {
+    margin-top: 20px;
+    padding: 14px;
+    width: 100%;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: green;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+.payment-btn:hover {
+    background: darkgreen;
+}
+.profile-type {
+    font-weight: bold;
+    font-size: 22px;
+    margin-top: 15px;
+}
+.profile-dashboard {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+.profile-card {
+    padding: 15px;
+    border-radius: 15px;
+    width: 120px;
+    color: #fff;
+    transition: transform 0.3s;
+}
+.profile-card:hover {
+    transform: scale(1.1);
+}
+.visionario { background: #ff6f61; }
+.executor { background: #ffa500; }
+.analitico { background: #1e90ff; }
+.inovador { background: #32cd32; }
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+<div class="quiz-container">
+    <h2>Descubra seu Perfil Empreendedor</h2>
+    <div class="progress-bar">
+        <div class="progress-bar-fill" id="progress"></div>
+    </div>
+    <div id="quiz">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <button class="next-btn" id="nextBtn">Próxima</button>
+    </div>
+    <div class="result" id="result">
+        <h3>Seu Perfil Empreendedor</h3>
+        <div class="profile-dashboard">
+            <div class="profile-card visionario" id="cardVisionario">🌟 Visionário <span id="scoreVisionario"></span></div>
+            <div class="profile-card executor" id="cardExecutor">🚀 Executor <span id="scoreExecutor"></span></div>
+            <div class="profile-card analitico" id="cardAnalitico">📊 Analítico <span id="scoreAnalitico"></span></div>
+            <div class="profile-card inovador" id="cardInovador">💡 Inovador <span id="scoreInovador"></span></div>
+        </div>
+        <p id="scoreText">Clique no botão abaixo para liberar seu perfil completo!</p>
+        <a class="payment-btn" href="https://mpago.la/32XLG8G" target="_blank">Pagar para ver</a>
+    </div>
+</div>
+<script>
+const quizData = [
+    { question: "1. Gosto de assumir riscos calculados?", options: ["Sim","Às vezes","Não"], type: "Visionário" },
+    { question: "2. Sou bom em tomar decisões rapidamente?", options: ["Sim","Às vezes","Não"], type: "Executor" },
+    { question: "3. Sou criativo e busco soluções inovadoras?", options: ["Sim","Às vezes","Não"], type: "Inovador" },
+    { question: "4. Consigo trabalhar sob pressão?", options: ["Sim","Às vezes","Não"], type: "Executor" },
+    { question: "5. Tenho facilidade em liderar pessoas?", options: ["Sim","Às vezes","Não"], type: "Executor" },
+    { question: "6. Sei planejar e organizar tarefas?", options: ["Sim","Às vezes","Não"], type: "Analítico" },
+    { question: "7. Sou persistente frente a obstáculos?", options: ["Sim","Às vezes","Não"], type: "Visionário" },
+    { question: "8. Tenho facilidade em me comunicar com os outros?", options: ["Sim","Às vezes","Não"], type: "Visionário" },
+    { question: "9. Sou motivado a alcançar resultados?", options: ["Sim","Às vezes","Não"], type: "Executor" },
+    { question: "10. Estou disposto a aprender com erros?", options: ["Sim","Às vezes","Não"], type: "Analítico" },
+    { question: "11. Consigo lidar com situações incertas?", options: ["Sim","Às vezes","Não"], type: "Visionário" },
+    { question: "12. Tenho disciplina para seguir metas?", options: ["Sim","Às vezes","Não"], type: "Analítico" },
+    { question: "13. Consigo identificar oportunidades de negócio?", options: ["Sim","Às vezes","Não"], type: "Visionário" },
+    { question: "14. Tenho habilidade para negociação?", options: ["Sim","Às vezes","Não"], type: "Executor" },
+    { question: "15. Sou autoconfiante em minhas decisões?", options: ["Sim","Às vezes","Não"], type: "Visionário" },
+    { question: "16. Sei administrar bem meu tempo?", options: ["Sim","Às vezes","Não"], type: "Analítico" },
+    { question: "17. Gosto de aprender sobre gestão e finanças?", options: ["Sim","Às vezes","Não"], type: "Analítico" },
+    { question: "18. Sou resiliente frente a críticas?", options: ["Sim","Às vezes","Não"], type: "Visionário" },
+    { question: "19. Tenho facilidade em trabalhar em equipe?", options: ["Sim","Às vezes","Não"], type: "Executor" },
+    { question: "20. Sou capaz de motivar outras pessoas?", options: ["Sim","Às vezes","Não"], type: "Executor" },
+    { question: "21. Consigo identificar pontos fracos do meu negócio?", options: ["Sim","Às vezes","Não"], type: "Analítico" },
+    { question: "22. Estou disposto a investir tempo e dinheiro em novos projetos?", options: ["Sim","Às vezes","Não"], type: "Visionário" },
+    { question: "23. Consigo me adaptar rapidamente a mudanças?", options: ["Sim","Às vezes","Não"], type: "Inovador" },
+    { question: "24. Sou focado em resultados e metas?", options: ["Sim","Às vezes","Não"], type: "Executor" },
+    { question: "25. Tenho visão de longo prazo para meus projetos?", options: ["Sim","Às vezes","Não"], type: "Visionário" }
+];
+let currentQuestion = 0;
+let profileCounts = { "Visionário":0, "Executor":0, "Analítico":0, "Inovador":0 };
+function loadQuestion() {
+    const q = quizData[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = '';
+    document.getElementById("nextBtn").style.display = 'none';
+    q.options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.innerText = option;
+        btn.onclick = () => selectOption(option, q.type);
+        optionsDiv.appendChild(btn);
+    });
+    updateProgress();
+}
+function selectOption(option, type){
+    if(option === "Sim") profileCounts[type]++;
+    document.getElementById("nextBtn").style.display = 'block';
+}
+document.getElementById("nextBtn").addEventListener("click", () => {
+    currentQuestion++;
+    if(currentQuestion < quizData.length){
+        loadQuestion();
+    } else {
+        showResult();
+    }
+});
+function updateProgress(){
+    const percent = ((currentQuestion) / quizData.length) * 100;
+    document.getElementById("progress").style.width = percent + '%';
+}
+function showResult(){
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("scoreVisionario").innerText = profileCounts["Visionário"];
+    document.getElementById("scoreExecutor").innerText = profileCounts["Executor"];
+    document.getElementById("scoreAnalitico").innerText = profileCounts["Analítico"];
+    document.getElementById("scoreInovador").innerText = profileCounts["Inovador"];
+}
+loadQuestion();
+</script>
+</body>
+</html>
